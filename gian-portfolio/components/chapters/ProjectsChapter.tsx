@@ -169,7 +169,7 @@ export const ProjectsChapter: React.FC = () => {
                       className="group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-border text-text-main text-sm font-bold hover:border-primary/30 hover:bg-card-hover transition-colors"
                     >
                       <Github size={16} />
-                      {t('projectRepoLabel')}
+                      {t(p.repoPrivate ? 'projectPrivateRepoLabel' : 'projectRepoLabel')}
                     </a>
                   )}
                 </div>

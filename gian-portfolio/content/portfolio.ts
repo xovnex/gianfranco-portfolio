@@ -36,6 +36,7 @@ export interface PortfolioProject {
   categoryKey?: TranslationKey;
   website?: string;
   repo?: string;
+  repoPrivate?: boolean;
   year: string;
   approach?: string[];
   stack: string[];
@@ -49,6 +50,9 @@ export const projects: PortfolioProject[] = [
     descKey: 'dentalProjectDesc',
     tagKey: 'courseProject',
     categoryKey: 'automatedWorkflow',
+    website: 'https://clinica-sonrisa-perfecta-sand.vercel.app/',
+    repo: 'https://github.com/xovnex/clinica-sonrisa-perfecta',
+    repoPrivate: true,
     year: '2026',
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'n8n', 'WhatsApp'],
   },

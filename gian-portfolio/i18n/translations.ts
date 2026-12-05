@@ -116,6 +116,7 @@ export const translations = {
     aquaMonitorProjectDesc: 'Water consumption dashboard that displays usage trends and historical readings. A React frontend calls a FastAPI backend to retrieve consumption data and show alerts.',
     projectDemoLabel: 'Demo',
     projectRepoLabel: 'Repo',
+    projectPrivateRepoLabel: 'Private repo',
     projectApproachLabel: 'Approach',
 
     // Education Modal
@@ -337,6 +338,7 @@ export const translations = {
     aquaMonitorProjectDesc: 'Panel de monitoreo de consumo de agua con gráficas de tendencias e historial de lecturas. La interfaz en React consulta una API en FastAPI para recuperar los registros de consumo y mostrar alertas.',
     projectDemoLabel: 'Demo',
     projectRepoLabel: 'Repo',
+    projectPrivateRepoLabel: 'Repo privado',
     projectApproachLabel: 'Enfoque',
 
     // Education Modal

@@ -78,7 +78,7 @@ export const ProjectsSection: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-card border border-border text-sm font-bold text-text-main hover:border-primary/30 hover:bg-card-hover transition-colors"
                     >
-                      {t('projectRepoLabel')}
+                      {t(p.repoPrivate ? 'projectPrivateRepoLabel' : 'projectRepoLabel')}
                     </a>
                   )}
                 </div>
