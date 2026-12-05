@@ -2,7 +2,6 @@ import React from 'react';
 import { Code2 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { projects } from '../../content/portfolio';
-import type { TranslationKey } from '../../i18n/translations';
 
 export const ProjectsSection: React.FC = () => {
   const { t } = useLanguage();
@@ -37,16 +36,16 @@ export const ProjectsSection: React.FC = () => {
                 </div>
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   <h3 className="text-xl sm:text-2xl 3xl:text-3xl font-black text-text-main tracking-tight">
-                    {t(p.titleKey as TranslationKey)}
+                    {t(p.titleKey)}
                   </h3>
                   <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-primary bg-card px-4 py-1.5 rounded-full border border-border">
-                    {t(p.tagKey as TranslationKey)}
+                    {t(p.tagKey)}
                   </span>
                 </div>
               </div>
 
               <p className="text-text-muted text-sm sm:text-base 3xl:text-lg leading-relaxed max-w-2xl mb-5 3xl:mb-6 font-medium">
-                {t(p.descKey as TranslationKey)}
+                {t(p.descKey)}
               </p>
 
               <div className="flex flex-wrap gap-2 mb-6 3xl:mb-8">
@@ -60,24 +59,30 @@ export const ProjectsSection: React.FC = () => {
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-3 sm:gap-4">
-                <a
-                  href={p.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-card border border-border text-sm font-bold text-text-main hover:border-primary/30 hover:bg-card-hover transition-colors"
-                >
-                  {t(p.websiteLabelKey as TranslationKey)}
-                </a>
-                <a
-                  href={p.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-card border border-border text-sm font-bold text-text-main hover:border-primary/30 hover:bg-card-hover transition-colors"
-                >
-                  {t(p.repoLabelKey as TranslationKey)}
-                </a>
-              </div>
+              {(p.website || p.repo) && (
+                <div className="flex flex-wrap gap-3 sm:gap-4">
+                  {p.website && (
+                    <a
+                      href={p.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-card border border-border text-sm font-bold text-text-main hover:border-primary/30 hover:bg-card-hover transition-colors"
+                    >
+                      {t('projectDemoLabel')}
+                    </a>
+                  )}
+                  {p.repo && (
+                    <a
+                      href={p.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-card border border-border text-sm font-bold text-text-main hover:border-primary/30 hover:bg-card-hover transition-colors"
+                    >
+                      {t('projectRepoLabel')}
+                    </a>
+                  )}
+                </div>
+              )}
             </article>
           ))}
         </div>

@@ -5,7 +5,6 @@ import { useGSAP } from '@gsap/react';
 import { ArrowUpRight, Code2, Github } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { projects as PROJECTS } from '../../content/portfolio';
-import type { TranslationKey } from '../../i18n/translations';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -75,13 +74,13 @@ export const ProjectsChapter: React.FC = () => {
             {/* Index row */}
             <div
               data-reveal
-              className="flex items-center justify-between border-t border-border pt-4 mb-10 sm:mb-14"
+              className="flex items-start justify-between gap-4 border-t border-border pt-4 mb-10 sm:mb-14"
             >
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em] text-text-muted">
+              <span className="whitespace-nowrap text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em] text-text-muted">
                 {t('projectLabel')} {String(i + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
               </span>
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em] text-text-muted">
-                {p.year} — {t(p.tagKey as TranslationKey)}
+              <span className="text-right text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em] text-text-muted">
+                {p.year} — {t(p.tagKey)}
               </span>
             </div>
 
@@ -90,10 +89,10 @@ export const ProjectsChapter: React.FC = () => {
               <div data-reveal className="flex flex-col gap-5">
                 <span className="inline-flex items-center gap-2 self-start text-[10px] font-black uppercase tracking-widest text-text-main bg-card-hover border border-border px-3 py-1 rounded-full">
                   <Code2 size={11} strokeWidth={2} />
-                  {t('dictationApp')}
+                  {t(p.categoryKey ?? 'dictationApp')}
                 </span>
-                <h3 className="text-5xl sm:text-7xl md:text-8xl 3xl:text-9xl font-black tracking-tighter text-text-main leading-[0.9]">
-                  {t(p.titleKey as TranslationKey)}
+                <h3 className="text-[clamp(2rem,8vw,3rem)] sm:text-7xl md:text-8xl 3xl:text-9xl font-black tracking-tighter text-text-main leading-[0.95] [overflow-wrap:anywhere]">
+                  {t(p.titleKey)}
                 </h3>
               </div>
 
@@ -103,27 +102,31 @@ export const ProjectsChapter: React.FC = () => {
                   data-reveal
                   className="lg:col-span-7 text-base sm:text-lg lg:text-xl text-text-muted font-medium leading-relaxed max-w-2xl"
                 >
-                  {t(p.descKey as TranslationKey)}
+                  {t(p.descKey)}
                 </p>
 
                 <div
                   data-reveal
                   className="lg:col-span-5 grid grid-cols-2 gap-x-6 gap-y-6"
                 >
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-text-muted">
-                      {t('platforms')}
-                    </span>
-                    <span className="text-sm font-bold text-text-main">
-                      {p.approach.join(' · ')}
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-text-muted">
-                      {t('license')}
-                    </span>
-                    <span className="text-sm font-bold text-text-main">{p.license}</span>
-                  </div>
+                  {p.approach && (
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-text-muted">
+                        {t('platforms')}
+                      </span>
+                      <span className="text-sm font-bold text-text-main">
+                        {p.approach.join(' · ')}
+                      </span>
+                    </div>
+                  )}
+                  {p.license && (
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-text-muted">
+                        {t('license')}
+                      </span>
+                      <span className="text-sm font-bold text-text-main">{p.license}</span>
+                    </div>
+                  )}
                   <div className="flex flex-col gap-1.5 col-span-2">
                     <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-text-muted">
                       {t('builtWith')}
@@ -142,29 +145,35 @@ export const ProjectsChapter: React.FC = () => {
                 </div>
               </div>
 
-              <div data-reveal className="flex flex-wrap gap-3">
-                <a
-                  href={p.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-text-main text-page text-sm font-bold hover:opacity-90 transition-all"
-                >
-                  {t(p.websiteLabelKey as TranslationKey)}
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </a>
-                <a
-                  href={p.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-border text-text-main text-sm font-bold hover:border-primary/30 hover:bg-card-hover transition-colors"
-                >
-                  <Github size={16} />
-                  {t(p.repoLabelKey as TranslationKey)}
-                </a>
-              </div>
+              {(p.website || p.repo) && (
+                <div data-reveal className="flex flex-wrap gap-3">
+                  {p.website && (
+                    <a
+                      href={p.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-text-main text-page text-sm font-bold hover:opacity-90 transition-all"
+                    >
+                      {t('projectDemoLabel')}
+                      <ArrowUpRight
+                        size={16}
+                        className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </a>
+                  )}
+                  {p.repo && (
+                    <a
+                      href={p.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-border text-text-main text-sm font-bold hover:border-primary/30 hover:bg-card-hover transition-colors"
+                    >
+                      <Github size={16} />
+                      {t('projectRepoLabel')}
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </article>
         ))}

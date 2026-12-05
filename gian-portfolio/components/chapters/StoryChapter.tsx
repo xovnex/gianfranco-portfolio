@@ -75,6 +75,8 @@ export const StoryChapter: React.FC = () => {
         <div className="md:col-span-5 relative aspect-[3/4] overflow-hidden rounded-[24px] sm:rounded-[32px] border border-border bg-card-hover">
           <div
             ref={imageRef}
+            role="img"
+            aria-label={t('ariaProfilePhotoCard')}
             className="absolute inset-0 bg-cover bg-center scale-110"
             style={{ backgroundImage: "url('/profile.png')" }}
           />

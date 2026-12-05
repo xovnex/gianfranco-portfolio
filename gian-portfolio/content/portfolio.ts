@@ -1,3 +1,5 @@
+import type { TranslationKey } from '../i18n/translations';
+
 export const techStack = {
   row1: [
     { label: "React", hoverColor: "#61DAFB" },
@@ -28,20 +30,38 @@ export const techStack = {
 
 export interface PortfolioProject {
   id: string;
-  titleKey: string;
-  descKey: string;
-  tagKey: string;
-  website: string;
-  repo: string;
-  websiteLabelKey: string;
-  repoLabelKey: string;
+  titleKey: TranslationKey;
+  descKey: TranslationKey;
+  tagKey: TranslationKey;
+  categoryKey?: TranslationKey;
+  website?: string;
+  repo?: string;
   year: string;
-  approach: string[];
+  approach?: string[];
   stack: string[];
-  license: string;
+  license?: string;
 }
 
 export const projects: PortfolioProject[] = [
+  {
+    id: 'clinica-sonrisa-perfecta',
+    titleKey: 'dentalProjectName',
+    descKey: 'dentalProjectDesc',
+    tagKey: 'courseProject',
+    categoryKey: 'automatedWorkflow',
+    year: '2026',
+    stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'n8n', 'WhatsApp'],
+  },
+  {
+    id: 'inventario-ventas',
+    titleKey: 'inventoryProjectName',
+    descKey: 'inventoryProjectDesc',
+    tagKey: 'academicProject',
+    website: 'https://inventario-ventas-gray.vercel.app',
+    repo: 'https://github.com/xovnex/inventario-ventas-fase1/tree/main/inventario-ventas',
+    year: '2026',
+    stack: ['JavaScript', 'Vercel Functions', 'PostgreSQL', 'Neon', 'Drizzle ORM'],
+  },
   {
     id: 'warehouse-route-optimizer',
     titleKey: 'project1Name',
@@ -49,8 +69,6 @@ export const projects: PortfolioProject[] = [
     tagKey: 'academicProject',
     website: 'https://warehouse-route-optimizer-with-git.vercel.app',
     repo: 'https://github.com/xovnex/warehouse-route-optimizer-with-git_1',
-    websiteLabelKey: 'projectDemoLabel',
-    repoLabelKey: 'projectRepoLabel',
     year: '2026',
     approach: ['PRD', 'TRD', 'Plan de implementación'],
     stack: ['Python', 'FastAPI', 'NetworkX', 'React'],
@@ -63,8 +81,6 @@ export const projects: PortfolioProject[] = [
     tagKey: 'academicProject',
     website: 'https://timetable-optimizer-project.vercel.app',
     repo: 'https://github.com/xovnex/TimetableOptimizer_project',
-    websiteLabelKey: 'projectDemoLabel',
-    repoLabelKey: 'projectRepoLabel',
     year: '2026',
     approach: ['PRD', 'TRD', 'Plan de implementación'],
     stack: ['Python', 'FastAPI', 'Pydantic', 'React'],
@@ -77,11 +93,19 @@ export const projects: PortfolioProject[] = [
     tagKey: 'academicProject',
     website: 'https://text-similarity-detector.vercel.app',
     repo: 'https://github.com/xovnex/text-similarity-detector',
-    websiteLabelKey: 'projectDemoLabel',
-    repoLabelKey: 'projectRepoLabel',
     year: '2026',
     approach: ['PRD', 'TRD', 'Plan de implementación'],
     stack: ['Python', 'FastAPI', 'scikit-learn', 'React'],
     license: 'MIT',
+  },
+  {
+    id: 'aquamonitor',
+    titleKey: 'aquaMonitorProjectName',
+    descKey: 'aquaMonitorProjectDesc',
+    tagKey: 'academicProject',
+    website: 'https://aquamonitor-six.vercel.app',
+    repo: 'https://github.com/xovnex/aquamonitor',
+    year: '2026',
+    stack: ['React', 'Vite', 'Python', 'FastAPI'],
   },
 ];
